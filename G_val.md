@@ -5,7 +5,7 @@
 **Title of the experiment: Determining gravity in delft with a free falling object.**  
 **Starting date: 1-12-26**  
 **Expected enddate:1-12-26**  
-**Partner: Sam Mena**  
+**Partner: Noah Rosenthal**  
 **Goal of the experiment: Determine gravity in Delft.**  
 **Research question: What is the magnitude of gravity in Delft**  
 **Expectations or Hypothesis: It is expected that gravity would be about $9.812 m/s^2$**  
