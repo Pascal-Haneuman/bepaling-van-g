@@ -1,16 +1,15 @@
 # Vrije val
 ## General
-Template for labjournaal. See https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Working%20With%20Markdown%20Cells.html for options to use markdown.
 
-**Name:**  
-**Title of the experiment:**  
-**Starting date:**  
-**Expected enddate:**  
-**Partner:**  
-**Goal of the experiment:**  
-**Research question:**  
-**Expectations or Hypothesis:**  
-**Desired accuracy:**  
+**Name : Nathan Dirks**  
+**Title of the experiment: Determining gravity in delft with a free falling object.**  
+**Starting date: 1-12-26**  
+**Expected enddate:1-12-26**  
+**Partner: Sam Mena**  
+**Goal of the experiment: Determine gravity in Delft.**  
+**Research question: What is the magnitude of gravity in Delft**  
+**Expectations or Hypothesis: It is expected that gravity would be about $9.812 m/s^2$**  
+**Desired accuracy: Accurate within 0.5% of the value in the literature**  
 
 
 
