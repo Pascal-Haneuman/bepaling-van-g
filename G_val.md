@@ -66,7 +66,8 @@ time_fall = np.array([345380,345424,345744,345368,345648,345376,345192,345456,34
                       511108,510724,511136,510576,510548,510680,511020,512024,510640,510760,
                       526440,526376,526456,526416,526396,526444,525948,526220,526000,526584,
                       220096,220292,220244,220512,220044,220048,220024,220188,220164,220084,
-                      288868,288732,289036,288648,288896,288664,288800,288960,288728,288684
+                      288868,288732,289036,288648,288896,288664,288800,288960,288728,288684,
+                      154788,154796,155072,155064,154924,154848,154940,155212,154800,155028
                       ])/1e6 #Time measured for the fall converted to seconds
 height = np.array([1,1,1,1,1,1,1,1,1,1,
                   1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,
@@ -80,7 +81,8 @@ height = np.array([1,1,1,1,1,1,1,1,1,1,
                   1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,
                   2,2,2,2,2,2,2,2,2,2,
                   0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,
-                  0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75])  #The height we dropped the mass from
+                  0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,
+                  0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3])  #The height we dropped the mass from
 ```
 
 **Observations:**  
@@ -93,27 +95,27 @@ height = np.array([1,1,1,1,1,1,1,1,1,1,
 
 ```python
 #Data processing and analysis:
-def position(t, y, v, g):
-    return y + v*t + g*t**2/2
+def position(t, g):
+    v = np.sqrt(2*g*0.075) #Calculating initial velocity, the distance between laser and where the ball was dropped is 7.5 cm
+    return v*t + g*t**2/2
 ```
 
 
 ```python
 #Data processing and analysis:
-var, cov = curve_fit(position, time_fall, height, p0 = [-0.1, 1, 9.81])#bounds = ([-0.15,0,9],[-0.05,3,11])
+var, cov = curve_fit(position, time_fall, height, p0 = [9.81])
 x_test = np.linspace(0.1,0.6,10000)
 y_test = position(x_test, *var)
 plt.plot(time_fall, height, 'r.', label = 'Raw data')
 plt.plot(x_test, y_test, label = 'Curve fit')
 plt.legend()
 plt.show()
-print(var)
+print(var,np.sqrt(np.diag(cov)))
 ```
 
 
 ```python
 #Data processing and analysis:
-print(np.std(time_fall, ddof=1))
 ```
 
 **Describing the pattern in the processed data:**  
