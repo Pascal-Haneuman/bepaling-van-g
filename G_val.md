@@ -6,10 +6,10 @@
 **Starting date: 1-12-26**  
 **Expected enddate:1-12-26**  
 **Partner: Noah Rosenthal**  
-**Goal of the experiment: Determine gravity in Delft.**  
+**Goal of the experiment: To determine gravity in Delft.**  
 **Research question: What is the magnitude of gravity in Delft.**  
 **Expectations or Hypothesis: It is expected that gravity would be about $9.812 m/s^2$.**  
-**Desired accuracy: Accurate within 0.5% of the value in the literature.**  
+**Desired accuracy: Accurate within 0.5% variance of the value in the literature.**  
 
 
 
@@ -59,7 +59,10 @@ Door de valtijd voor verschillende hoogtes te bepalen, volgt uit bovenstaande ve
 **Procedure:** 
 Vary the height of a metal sphere which is attached magneticly above a laser sensor with a second sensor at the bottom. Connected to which an arduino records the data of both lasers to later be analyzed. The height of the top laser sensor is to be varied from 1.00 $(m)$ to 2.00 $(m)$ with steps of 0.10 $(m)$. Repeated measurements are taken 5 times per step, including the initial and final values.
 
-**Setup(drawing or picture):**  
+**Setup(drawing or picture):**
+
+![testestesetesett](Photos/1796148621354.jpg   "asldfksaldfsad fasdf afds sad")
+  
 **Notes:**  
 **About accuracy:**  
 
@@ -83,7 +86,7 @@ time_fall = np.array([345380,345424,345744,345368,345648,345376,345192,345456,34
                       220096,220292,220244,220512,220044,220048,220024,220188,220164,220084,
                       288868,288732,289036,288648,288896,288664,288800,288960,288728,288684,
                       154788,154796,155072,155064,154924,154848,154940,155212,154800,155028
-                      ])/1e6 #Time measured for the fall converted to seconds
+                      ])/1e6 #Time measured for the fall (s)
 height = np.array([1,1,1,1,1,1,1,1,1,1,
                   1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,
                   1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,
@@ -97,7 +100,7 @@ height = np.array([1,1,1,1,1,1,1,1,1,1,
                   2,2,2,2,2,2,2,2,2,2,
                   0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,
                   0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,
-                  0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3])  #The height we dropped the mass from
+                  0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3])  #The height that the mass was dropped from (m)
 ```
 
 **Observations:**  
