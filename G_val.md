@@ -62,6 +62,7 @@ Door de valtijd voor verschillende hoogtes te bepalen, volgt uit bovenstaande ve
 **Procedure:** 
 Drop a metal sphere which is attached magneticly above a laser sensor with a second sensor at the bottom. Connected to which an arduino records the time of both lasers. The height of the top laser sensor and the ball is to be varied from 0.30 $(m)$ to 2.00 $(m)$ with steps of ???????? $(m)$. Repeated measurements are taken 10 times per step, including the initial and final values.
 
+
 **Setup(drawing or picture):**
 
 ```{figure} Figures/Frontal.jpg
@@ -90,7 +91,6 @@ The metal sphere used in the experiment as well as a role of measuring tape used
 
 ## Execution
 
-
 ```python
 
 ```
@@ -100,8 +100,6 @@ The metal sphere used in the experiment as well as a role of measuring tape used
 
 ## Processing
 **Description of processing of raw data into scientific evidence:**
-
-
 
 ```python
 
