@@ -151,8 +151,19 @@ F_air = 0.5 * air_density * v_average**2 * C_d * A_ball #Formula for air resista
 m_ball = 0.111 #estimation for a metal ball of radius 1.5 cm. We used steel for this estimation but are not sure it is the material of the ball,
 #110 grams does make sense however.
 a_air = F_air/m_ball #Upward acceleration caused by air resistance
-print(f'The acceleration caused by air resistance is: {a_air[0]:.2f} m/s^2.')
-print(f'g plus the air resistance acceleration: {a_air[0]+var[0]:.2f} m/s^2.')
+#Calculating relative uncertainties
+U_r = 0.0015/r_ball #The measured radius we assume had a rough
+U_m = 3*U_r #The uncertainty in mass is proportional to 3*U_r
+U_air_density = 0.05/air_density #searched up
+U_C_d = 0.03/C_d #searched up
+U_A = 2*U_r #Same as for mass but 2d so 2*U_r
+#square sum of everything except radius which is only used to calculate U_A
+U_a_air = np.sqrt(U_m**2 + U_air_density**2 + U_C_d**2 + U_A**2)*a_air
+#Total uncertainty for the new g
+U_g_new = np.sqrt(U_a_air**2 + U_g**2)
+print(U_g_new)
+print(f'The acceleration caused by air resistance is: {a_air[0]:.3f} \u00b1 {U_a_air[0]:.2f} m/s^2.')
+print(f'g plus the air resistance acceleration: {a_air[0]+var[0]:.3f} \u00b1 {U_g_new[0]:.2f} m/s^2.')
 ```
 
 **Describing the pattern in the processed data:**  
@@ -161,10 +172,9 @@ print(f'g plus the air resistance acceleration: {a_air[0]+var[0]:.2f} m/s^2.')
 
 ```python
 #Calculations of e.a. measurement uncertainties, and providing final answers.
-# The given value for g is 9.812 +/- 0.001
-ssum_U = np.sqrt(0.001**2 + U_g**2) #Square sum of uncertainties
+# The given literature value for g is 9.812 m/s^2
 diff_g = 9.812 - var[0] #difference in the experimental and accepted value
-sigma = np.abs(diff_g / ssum_U) #how many times the uncertainty is the difference in values
+sigma = np.abs(diff_g / U_g) #how many times the uncertainty is the difference in values
 if sigma <= 2:
     print('The values are consistent with eachother')
 else:
