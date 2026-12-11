@@ -7,6 +7,10 @@
 **Starting date: 1-12-26**  
 **Expected enddate:1-12-26**  
 **Partner: Noah Rosenthal**  
+**Goal of the experiment: Determine gravity in Delft.**  
+**Research question: What is the magnitude of gravity in Delft.**  
+**Expectations or Hypothesis: It is expected that gravity would be about $9.812 m/s^2$.**  
+**Desired accuracy: Accurate within 0.5% of the value in the literature.**  
 **Goal of the experiment: To determine gravity in Delft.**  
 **Research question: What is the magnitude of gravity in Delft.**  
 **Expectations or Hypothesis: It is expected that gravity would be about $9.81200$ +/- $0.04906 { ms^{-2}}$.**  
@@ -49,7 +53,17 @@ Door de valtijd voor verschillende hoogtes te bepalen, volgt uit bovenstaande ve
 **Dependent variable:** 
 * **Time $(s)$**
   
+**Independent variable:**
+
+* **Height $(m)$**
+  
+**Dependent variable:** 
+* **Time $(s)$**
+  
 **Controlled variablen:**  
+* **Mass $(m)$**
+* **Diameter $(m)$**
+  
 * **Mass $(m)$**
 * **Diameter $(m)$**
   
