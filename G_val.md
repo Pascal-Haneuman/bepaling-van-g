@@ -2,18 +2,14 @@
 
 ## General
 
-**Name : Nathan Dirks**  
-**Title of the experiment: Determining gravity in delft with a free falling object.**  
+**Name : Nathan Dirks, Noah Rosenthal**  
+**Title of the experiment: Determining gravity in Delft with a free falling object.**  
 **Starting date: 1-12-26**  
-**Expected enddate:1-12-26**  
-**Partner: Noah Rosenthal**  
+**Expected enddate:1-12-26**   
 **Goal of the experiment: Determine gravity in Delft.**  
-**Research question: What is the magnitude of gravity in Delft.**  
-**Expectations or Hypothesis: It is expected that gravity would be about $9.812 m/s^2$.**  
-**Desired accuracy: Accurate within 0.5% of the value in the literature.**  
-**Goal of the experiment: To determine gravity in Delft.**  
-**Research question: What is the magnitude of gravity in Delft.**  
-**Expectations or Hypothesis: It is expected that gravity would be about $9.81200$ +/- $0.04906 { ms^{-2}}$.**  
+**Research question: What is the magnitude of gravity in Delft.**    
+**Goal of the experiment: To determine gravity in Delft within a 0.5% tolerence of the value found in the literature.**   
+**Expectations or Hypothesis: It is expected that gravity would be 9.81200 $\pm$ 0.04906 ${ ms^{-2}}$.**  
 **Desired accuracy: Accurate within 0.5% variance of the value in the literature.**  
 
 
@@ -74,7 +70,7 @@ Door de valtijd voor verschillende hoogtes te bepalen, volgt uit bovenstaande ve
 * **Magnet**
   
 **Procedure:** 
-Drop a metal sphere which is attached magneticly above a laser sensor with a second sensor at the bottom. Connected to which an arduino records the time of both lasers. The height of the top laser sensor and the ball is to be varied from 0.30 $(m)$ to 2.00 $(m)$ with steps of ???????? $(m)$. Repeated measurements are taken 10 times per step, including the initial and final values.
+Drop a metal sphere which is attached magneticly above a laser sensor with a second sensor at the bottom. Connected to which an arduino records the time of both lasers being disturbed. The height of the top laser sensor and the ball is to be varied from 1.00 $(m)$ to 2.00 $(m)$ with steps of 0.10 $(m)$ as well as additional measurements at 0.30 $(m)$, 0.50 $(m)$ and 0.75 $(m)$. Repeated measurements of 10 are taken at every height.
 
 
 **Setup(drawing or picture):**
