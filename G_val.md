@@ -1,15 +1,16 @@
 # Vrije val
+
 ## General
 
-**Name : Nathan Dirks**  
-**Title of the experiment: Determining gravity in delft with a free falling object.**  
+**Name : Nathan Dirks, Noah Rosenthal**  
+**Title of the experiment: Determining gravity in Delft with a free falling object.**  
 **Starting date: 1-12-26**  
-**Expected enddate:1-12-26**  
-**Partner: Noah Rosenthal**  
+**Expected enddate:1-12-26**   
 **Goal of the experiment: Determine gravity in Delft.**  
-**Research question: What is the magnitude of gravity in Delft**  
-**Expectations or Hypothesis: It is expected that gravity would be about $9.812 m/s^2$**  
-**Desired accuracy: Accurate within 0.5% of the value in the literature**  
+**Research question: What is the magnitude of gravity in Delft.**    
+**Goal of the experiment: To determine gravity in Delft within a 0.5% tolerence of the value found in the literature.**   
+**Expectations or Hypothesis: It is expected that gravity would be 9.81200 $\pm$ 0.04906 ${ ms^{-2}}$.**  
+**Desired accuracy: Accurate within 0.5% variance of the value in the literature.**  
 
 
 
@@ -27,9 +28,11 @@ from scipy.optimize import curve_fit
  
 
 
-**Assignments:**  
+**Assignments:** 
+Determine the gravitational acceleration in Delft within a $0.5$% margin of error.
 
-**Method:**  
+**Method:**
+A metal sphere was hung via an electro magnet over two lasers which reported the time interval between the two lasers being disturbed to a connected Arduino, at the same time the distance between the two lasers was measured with an attached ruler. The letting loose of the ball was repeated ten times before changing the height of the laser-magnet-ball setup, the letting loose of the ball was reapeated for each new height ten times. 
 
 **Theory:**  
 
@@ -39,50 +42,67 @@ $$ y(t) = y_0 + v_0t+\frac{gt^2}{2}$$
 
 Door de valtijd voor verschillende hoogtes te bepalen, volgt uit bovenstaande vergelijking de waarde voor de zwaartekrachtsversnelling.
 
-**Independent variable:**  
-**Dependent variable:**  
+**Independent variable:**
+
+* **Height $(m)$**
+  
+**Dependent variable:** 
+* **Time $(s)$**
+  
+**Independent variable:**
+
+* **Height $(m)$**
+  
+**Dependent variable:** 
+* **Time $(s)$**
+  
 **Controlled variablen:**  
+* **Mass $(m)$**
+* **Diameter $(m)$**
+  
+* **Mass $(m)$**
+* **Diameter $(m)$**
+  
 **Measurement instruments \& Settings:**  
-**Procedure:**  
-**Setup(drawing or picture):**  
-**Notes:**  
-**About accuracy:**  
+* **An arduino**
+* **Two laser sensors**
+* **Ruler**
+* **Magnet**
+  
+**Procedure:** 
+Drop a metal sphere which is attached magneticly above a laser sensor with a second sensor at the bottom. Connected to which an arduino records the time of both lasers being disturbed. The height of the top laser sensor and the ball is to be varied from 1.00 $(m)$ to 2.00 $(m)$ with steps of 0.10 $(m)$ as well as additional measurements at 0.30 $(m)$, 0.50 $(m)$ and 0.75 $(m)$. Repeated measurements of 10 are taken at every height.
+
+
+**Setup(drawing or picture):**
+
+```{figure} Figures/Frontal.jpg
+:width: 70%
+:heigt: 70%
+:name: fig:Front
+
+Front of the experimental setup, a sphere hanging from an electromagnet over two lasers that will measure the time interval and report it to the Arduino.
+```
+
+```{figure} Figures/Lateral.jpg
+:width: 70%
+:height: 70%
+:name: fig:Lateral
+
+Side of the experimental setup, a sphere hanging from an electromagnet over two lasers that will measure the time interval and report it to the Arduino, also pictured is the ruler to determine the distance traveled and the on/off mechanism for the electromagnet, not pictured is the sphere itself and the active part of the magnet.
+```
+
+```{figure} Figures/Massruler.jpg
+:width: 70%
+:height: 70%
+:name: fig:Massruler
+
+The metal sphere used in the experiment as well as a role of measuring tape used for callibration and measurements of the experimental setup itself aswel as the sphere.``  
 
 
 ## Execution
 
-
 ```python
-# Measurements: Explain the names of variables provide only raw data in np.arrays!
-time_fall = np.array([345380,345424,345744,345368,345648,345376,345192,345456,345656,345480,
-                      367888,367832,367940,368080,367840,368396,367856,367800,368300,367868,
-                      386784,386748,386968,386808,386896,386744,386624,386880,386700,386712,
-                      406472,405844,405632,405996,405848,405924,405908,406244,405780,406720,
-                      423796,424584,423756,423712,423812,424036,423992,423836,423708,423560,
-                      443960,444052,443864,443860,443764,443828,443888,443996,443808,443956,
-                      461196,461324,461200,461200,461196,461468,461384,461172,461228,461992,
-                      478884,478516,478336,478340,478952,478576,478392,478976,478384,478804,
-                      495104,495564,495340,494900,494992,495088,495140,495544,494800,494792,
-                      511108,510724,511136,510576,510548,510680,511020,512024,510640,510760,
-                      526440,526376,526456,526416,526396,526444,525948,526220,526000,526584,
-                      220096,220292,220244,220512,220044,220048,220024,220188,220164,220084,
-                      288868,288732,289036,288648,288896,288664,288800,288960,288728,288684,
-                      154788,154796,155072,155064,154924,154848,154940,155212,154800,155028
-                      ])/1e6 #Time measured for the fall converted to seconds
-height = np.array([1,1,1,1,1,1,1,1,1,1,
-                  1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,
-                  1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,
-                  1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,
-                  1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,
-                  1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,
-                  1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,
-                  1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,
-                  1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,
-                  1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,
-                  2,2,2,2,2,2,2,2,2,2,
-                  0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,
-                  0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,
-                  0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3])  #The height we dropped the mass from
+
 ```
 
 **Observations:**  
@@ -90,8 +110,6 @@ height = np.array([1,1,1,1,1,1,1,1,1,1,
 
 ## Processing
 **Description of processing of raw data into scientific evidence:**
-
-
 
 ```python
 #Data processing and analysis:
@@ -189,23 +207,19 @@ print(f'the experimental (g) is {error:.2f}% off of the accepted value which is 
 **Notes:**  
 
 ## Discussion
-
+The results are within the desired accuracy, indicating that the experiment and model is sufficient for this research goal, and that the hypothesis still holds and gravity in Delft is indeed around 9.812 ${ms^{-2}}$ as substantiated by this experiment. However, it should be noted that the model is inherently inaccurate since it does not account for air resistance, this may explain why the difference between the experimental and literature values falls outside of the uncertainty of the experiment. An improvement would be to gather sufficient data of the experiment -such as the mass of the ball- to accurately model the air resistance.
 
 
 ## Conclusion
 
 
-```python
 
-```
+The results are within our desired accuracy, having a variance of 0.23% yet seeing as our variance falls outside of our uncertainty we must conclude that the model is incomplete and a new one must be produced.
 
 
-```python
-
-```
 
 ## Additional notes, remarks, explanations, thoughts etc
-
+Nothing to add here that is not already in the rest of the lab journal.
 
 
 ```python
